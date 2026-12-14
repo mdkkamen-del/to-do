@@ -24,7 +24,7 @@
 .bells{font-size:14px;line-height:1.45}.bells .row{justify-content:space-between;border-bottom:1px solid #eaeaf1;padding:8px 0}.bells label{margin:0;cursor:pointer}.bells input[type=checkbox],.alarm input{accent-color:var(--v)}.bells input[type=time]{padding:5px;border:1px solid var(--l);font-size:14px}.bells ol{padding-left:20px}.bells a{color:var(--v)}.bells p{color:#606077}.bells #bellStatus{border-radius:10px;padding:10px;background:#f2efff;color:#5137b8}.bells button:disabled{opacity:.5;cursor:wait}.duedate label{flex:1;min-width:0;margin:10px 0 0}.duedate label:first-child{flex:1.35}.alarm{font-size:14px;background:#f7f7fc;padding:10px 12px;border-radius:10px;margin:12px 0}.alarm label{margin:6px 0}.alarm input[type=datetime-local]{background:white}dialog{max-height:92dvh;overflow:auto}.deadline{flex-wrap:wrap}.bellMark{color:var(--v);margin-right:5px}.bellMark svg{width:15px;height:15px}#foot button{padding-block:7px}
 .lateCount{position:absolute;right:5px;top:6px;background:#ffe5e9;color:#ab2442;border-radius:9px;font-size:12px;font-weight:650;padding:2px 6px;line-height:16px}.lateHead{display:flex;gap:8px;align-items:center;font-size:15px;margin:18px 0 9px;color:#ab2442}.lateHead .count,.lateBlock .agendaTime{background:#ffeff1;color:#ab2442}.lateDate{color:#ab2442;font-weight:600}.lateBlock .agendaLine{border-color:#f4dce2}.lateBlock .meta{overflow-wrap:anywhere}.lateBlock .agendaLine .name{min-width:0}
 @media(max-width:700px){.mday.hasLate .num{display:block;margin:0 auto}.mday.hasLate{min-height:72px}.lateCount{position:static;display:block;width:fit-content;margin:1px auto;padding:0 4px}}
-</style>
+.goalCard,.stepsGroup{border:1px solid var(--l);border-radius:15px;margin:14px 0;padding:16px 19px;overflow-wrap:anywhere}.goalCard:hover{border-color:#cec4ff}.goalTitle,.goalBody{padding:0;text-align:left;justify-content:flex-start;min-width:0;flex:1;font-size:18px;font-weight:650}.goalBody{display:block;width:100%;font-weight:400;font-size:15px}.goalBody:hover,.goalTitle:hover{background:transparent;color:var(--v)}.goalTitle span{min-width:0}.outcome{display:block;color:#515569;white-space:pre-wrap;margin-top:8px}.meter{margin:16px 0 12px;font-size:14px;color:#55576a}.meter b,.goalFoot button{color:var(--v)}.meter progress{width:100%;max-width:none;margin-top:7px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;border-radius:7px;padding:4px 8px;max-width:100%}.goalFoot{border-top:1px solid var(--l);margin-top:14px;padding-top:6px;font-size:14px}.goalFoot svg{width:16px}.goalHero{background:linear-gradient(120deg,#f3f0ff,#ecebff);border-radius:16px;margin:18px 0 25px;padding:22px;overflow-wrap:anywhere}.goalHero>.row{font-size:14px;color:#6048b3}.goalHero h1{margin:10px 0 16px}.goalHero p{white-space:pre-wrap;margin:6px 0 15px}.goalHero .filter{background:white}.goalTools{flex-wrap:wrap}.goalTools h2{margin-right:auto}.stepsGroup>.row:first-child{margin-bottom:8px}.stepsGroup .count{white-space:nowrap}#candidates{max-height:42dvh;overflow:auto;overflow-wrap:anywhere}#candidates label{display:flex;gap:7px;align-items:flex-start;padding:8px 0;cursor:pointer;margin:4px 0;font-size:15px}#candidates b{display:block;padding:8px 0;font-size:14px}#connectTasks:disabled{opacity:.5}.goalHint{font-size:14px;color:#595d73;line-height:1.5}.goalHint button{color:var(--v)}@media(max-width:620px){.goalCard,.stepsGroup,.goalHero{padding:13px}.goalTools h2{width:100%}.goalTools button{font-size:13px;padding:9px}.goalTitle{font-size:16px}.goalFoot{font-size:13px}}</style>
 <div id="shade" onclick="toggle()"></div><aside><div class="logo"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#694be7"/><path d="M8 18l7 7L28 11" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M8 10l5 5 5-5" stroke="#c4baff" stroke-width="3" fill="none"/></svg>Темп<button class="mobile" onclick="toggle()">×</button></div><div class="search" id="searchBox"><input type="search" id="q" placeholder="Поиск" aria-label="Поиск по всем проектам"><span>/</span></div><nav id="nav"></nav><div class="section row">ПРОЕКТЫ <span id="total"></span><button class="right" onclick="edit('p')" title="Новый проект">＋</button></div><div id="projects"></div><footer id="foot"></footer></aside>
 <main><article id="app"></article></main><dialog id="modal"></dialog><div id="notice" hidden></div><input type="file" id="file" hidden accept=".json"><script>const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),modal=$('modal'),q=$('q')
 const paths={bell:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4ZM10 20q2 3 4 0M12 2v1',cloud:'M7 19a5 5 0 0 1-1-10 7 7 0 0 1 13 2 4 4 0 0 1-1 8Z',all:'M9 6H21M9 12H21M9 18H21M3 5l1 1 2-2M3 11l1 1 2-2M3 17l1 1 2-2',cal:'M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5M7 3V7M17 3V7M3 10H21M8 14H10V16H8Z',star:'M12 2L15 9 22 10 17 15 18 22 12 18.5 6 22 7 15 2 10 9 9Z',done:'M21 12A9 9 0 1 1 12 3Q15 3 17 4M8 11L12 15 21 5',folder:'M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z',plus:'M5 12H19M12 5V19',search:'M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21',target:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12M12 12h.1',filter:'M3 7H7M11 7H21M3 17H13M17 17H21M7 5H11V9H7ZM13 15H17V19H13Z',menu:'M3 6H21M3 12H21M3 18H21',check:'M6 12L10 16 18 8',pen:'M4 16L17 3 21 7 8 20 3 21Z',close:'M6 6L18 18M6 18L18 6'}
@@ -41,7 +41,87 @@ function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch{alert(
 try{if(localStorage.getItem(key))db=JSON.parse(localStorage.getItem(key));else persist()}catch{alert('Не удалось прочитать сохранённые данные')}
 function toggle(){document.body.classList.toggle('open')}
 let calendarMode=false,selectedDate=day(),calType='both',calDone=true
-function setPanel(k){
+let goalId=0
+function linked(id){return db.t.filter(t=>t.g===id)}
+function projectsFor(g){
+ const ids=new Set(linked(g.id).map(t=>t.p))
+ if(!ids.size&&Number.isSafeInteger(g.p))ids.add(g.p)
+ return db.p.filter(p=>ids.has(p.id))
+}
+function belongs(x,k,id){return k==='g'?projectsFor(x).some(p=>p.id===id):x.p===id}
+function goalLabel(g){
+ const ps=projectsFor(g)
+ return {name:ps.map(p=>p.name).join(', ')||'Общая цель',color:ps.length===1?ps[0].color:'#684be3'}
+}
+function matchesEntry(x,k,s){
+ const parts=k==='g'?[x.result,goalLabel(x).name,...linked(x.id).map(t=>t.name)]:[find('p',x.p)?.name,find('g',x.g)?.name]
+ return [x.name,x.note,...parts].join(' ').toLowerCase().includes(s)
+}
+function openGoal(id){
+ goalId=id;kind='g';calendarMode=false;document.body.classList.remove('open');render();scrollTo(0,0)
+}
+function goalMeter(items){
+ let n=items.filter(x=>x.done).length,pct=items.length?Math.round(n*100/items.length):0
+ return `<div class="meter"><div class="row"><span>Выполнено задач · ${n} из ${items.length}</span><b class="right">${pct}%</b></div><progress max="100" value="${pct}"></progress></div>`
+}
+function goalDate(x){return x.date?x.date.split('-').reverse().join('.')+(x.time?' · '+esc(x.time):''):'Без срока'}
+function goalCard(x){
+ const items=linked(x.id)
+ return `<section class="goalCard"><div class="row"><button class="goalTitle" onclick="openGoal(${x.id})">${i('target','#684be3')}<span>${esc(x.name)}</span></button><button class="star ${x.star?'gold':''}" aria-label="Важное" onclick="flip(${x.id},'star')">${i('star')}</button></div>
+ <button class="goalBody" onclick="openGoal(${x.id})">
+ ${x.result?'<span class="outcome">'+esc(x.result)+'</span>':''}
+ ${goalMeter(items)}<span class="chips">${projectsFor(x).map(p=>`<span style="background:${p.color}14;color:${p.color}">${esc(p.name)}</span>`).join('')||'<span>Любой проект</span>'}</span></button>
+ <div class="row goalFoot"><span class="${!x.done&&x.date&&x.date<day()?'danger':'muted'}">${i('cal')} ${goalDate(x)}</span><button class="right" onclick="openGoal(${x.id})">Открыть цель</button></div></section>`
+}
+function goalDetail(g){
+ const items=linked(g.id),groups=db.p.map(p=>[p,items.filter(t=>t.p===p.id)]).filter(([,ts])=>ts.length)
+ const section=([p,ts])=>`<section class="stepsGroup"><div class="row"><b>${i('folder',p.color)} ${esc(p.name)}</b><span class="count">${ts.filter(t=>t.done).length} / ${ts.length}</span><button class="icon right" title="Добавить задачу в проект" onclick="edit('t',0,${g.id},${p.id})">${i('plus')}</button></div>
+ ${ts.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||(a.date||'z').localeCompare(b.date||'z')).map(t=>`<div class="row agendaLine ${t.done?'done':''}"><button class="check" title="${t.done?'Вернуть в работу':'Завершить'}" onclick="checkEntry('t',${t.id})">${t.done?i('check'):''}</button><button class="name" onclick="edit('t',${t.id})">${esc(t.name)}<span class="meta ${t.date&&t.date<day()&&!t.done?'danger':''}">${goalDate(t)}</span></button><button class="icon" title="Отвязать от цели" aria-label="Отвязать от цели" onclick="unlinkTask(${t.id})">${i('close')}</button></div>`).join('')}</section>`
+ $('app').innerHTML=`<div class="row"><button class="mobile icon" onclick="toggle()">${i('menu')}</button><button class="muted" onclick="openGoal(0)">‹ К списку целей</button><button class="right filter" onclick="edit('g',${g.id})">${i('pen')}Изменить</button></div>
+ <section class="goalHero"><div class="row">${i('target')} ${g.done?'Цель достигнута':'Цель'} · ${goalDate(g)}</div><h1>${esc(g.name)}</h1>
+ ${g.result?'<b>Критерий достижения</b><p>'+esc(g.result)+'</p>':''}
+ ${g.note?'<p>'+esc(g.note)+'</p>':''}${goalMeter(items)}
+ <button class="filter" onclick="finishGoal(${g.id})">${i('done')}${g.done?'Вернуть в работу':'Отметить цель достигнутой'}</button></section>
+ <div class="goalTools row"><h2>Задачи цели</h2><button class="filter" onclick="chooseTasks(${g.id})">Привязать задачи</button><button class="primary" onclick="edit('t',0,${g.id})">${i('plus')}Новая задача</button></div>
+ ${groups.map(section).join('')||'<p class="muted">Добавь задачи из одного или нескольких проектов. Когда отметишь их выполненными, прогресс обновится.</p>'}`
+}
+function finishGoal(id){
+ const g=find('g',id)
+ if(!g.done&&linked(id).some(t=>!t.done)&&!confirm('Отметить цель достигнутой? Незавершённые задачи останутся в работе.'))return
+ g.done=!g.done;g.demo=false;view=g.done?'done':'all';save()
+}
+function unlinkTask(id){
+ const t=find('t',id)
+ if(t&&confirm('Отвязать «'+t.name+'» от цели? Задача останется в проекте.')){t.g=0;t.demo=false;save()}
+}
+function chooseTasks(id){
+ const tasks=db.t.filter(t=>t.g!==id)
+ const selected=new Set()
+ box('Привязать задачи',`<label>Проект<select id="fromProject"><option value="">Все проекты</option>${options(db.p,0)}</select></label>
+ <label>Поиск<input type="search" id="findTask" placeholder="Название задачи"></label>
+ <div id="candidates"></div><div class="row" style="margin-top:14px"><button class="right primary" id="connectTasks">Привязать</button></div>`)
+ const btn=$('connectTasks')
+ function update(){btn.disabled=!selected.size;btn.textContent='Привязать · '+selected.size}
+ function draw(){
+ const pid=+$('fromProject').value,term=$('findTask').value.trim().toLowerCase()
+ $('candidates').innerHTML=db.p.filter(p=>!pid||p.id===pid).map(p=>{
+ const ts=tasks.filter(t=>t.p===p.id&&t.name.toLowerCase().includes(term))
+ return ts.length?`<b>${i('folder',p.color)} ${esc(p.name)}</b>`+ts.map(t=>`<label><input type="checkbox" value="${t.id}" ${selected.has(t.id)?'checked':''}> <span>${esc(t.name)}${t.done?' ✓':''}${t.g?'<small class="meta">Сейчас в цели «'+esc(find('g',t.g)?.name)+'»</small>':''}</span></label>`).join(''):''
+ }).join('')||'<p class="muted">Нет доступных задач</p>';update()
+ }
+ $('fromProject').onchange=draw;$('findTask').oninput=draw
+ $('candidates').onchange=e=>{const n=+e.target.value;if(e.target.checked)selected.add(n);else selected.delete(n);update()}
+ btn.onclick=()=>{
+ const chosen=db.t.filter(t=>selected.has(t.id)),moved=chosen.filter(t=>t.g&&t.g!==id)
+ if(!chosen.length||!find('g',id))return
+ if(moved.length&&!confirm('Перенести из других целей задач: '+moved.length+'? Проекты и сроки сохранятся.'))return
+ for(let t of chosen){t.g=id;t.demo=false}
+ const g=find('g',id);g.demo=false;delete g.p;save()
+ }
+ draw()
+}
+
+function setPanel(k){goalId=0;
 calendarMode=k==='c';filter=''
 if(calendarMode){if(!find('p',view))view='all'}
 else kind=k
@@ -69,9 +149,9 @@ let result=new Map()
 for(const k of ['g','t']){
 if(calType!=='both'&&calType!==k)continue
 for(const x of db[k]){
-if(!x.date||(!calDone&&x.done)||view!=='all'&&x.p!==view)continue
-let p=find('p',x.p)
-if(!p||s&&![x.name,x.note,p.name,find('g',x.g)?.name].join(' ').toLowerCase().includes(s))continue
+if(!x.date||(!calDone&&x.done)||view!=='all'&&!belongs(x,k,view))continue
+let p=k==='g'?goalLabel(x):find('p',x.p)
+if(!p||s&&!matchesEntry(x,k,s))continue
 if(!result.has(x.date))result.set(x.date,[])
 result.get(x.date).push({k,x,p})
 }}
@@ -105,18 +185,20 @@ $('app').innerHTML=`<div class="row calTitle"><button class="mobile icon" onclic
 ${carry?`<section class="lateBlock" id="lateBlock"><h3 class="lateHead">Просроченные задачи <span class="count">${overdue.length}</span></h3>${overdue.map(agendaRow).join('')}</section>${list.length?'<h3 class="lateHead" style="color:var(--v)">На сегодня <span class="count">'+list.length+'</span></h3>':''}`:''}
 ${list.map(agendaRow).join('')||(carry?'':'<p class="muted">На этот день нет записей по выбранным условиям.</p>')}`
 }
-function go(v,k='t'){if(!['all'].includes(v)&&typeof v!=='number')calendarMode=false;view=v;kind=k;filter='';q.value='';document.body.classList.remove('open');render();scrollTo(0,0)}
+function go(v,k='t'){goalId=0;if(!['all'].includes(v)&&typeof v!=='number')calendarMode=false;view=v;kind=k;filter='';q.value='';document.body.classList.remove('open');render();scrollTo(0,0)}
 function fits(x,v){return v==='done'?x.done:!x.done&&(v==='all'||v==='cal'&&x.date===day()||v==='star'&&x.star||v===x.p)}
 function render(){
 storeSnapshot()
 const project=find('p',view),s=q.value.trim().toLowerCase(),g=kind==='g',unit=g?'цель':'задачу'
-const nav=(v,label,icon)=>'<button class="'+(!s&&view===v?'on':'')+'" onclick="go('+JSON.stringify(v).replaceAll('"',"'")+')">'+icon+'<span>'+esc(label)+'</span><small>'+db.t.filter(x=>fits(x,v)).length+'</small></button>'
-$('nav').innerHTML=Object.keys(names).map(v=>nav(v,names[v],i(v))).join('')
+const nav=(v,label,icon)=>'<button class="'+(!s&&view===v&&!(g&&view==='all'&&!calendarMode)?'on':'')+'" onclick="go('+JSON.stringify(v).replaceAll('"',"'")+')">'+icon+'<span>'+esc(label)+'</span><small>'+db.t.filter(x=>fits(x,v)).length+'</small></button>'
+$('nav').innerHTML=Object.keys(names).map(v=>nav(v,names[v],i(v))).join('')+`<button class="${g&&!calendarMode&&view==='all'?'on':''}" onclick="calendarMode=false;go('all','g')">${i('target')}Мои цели<small>${db.g.filter(x=>!x.done).length}</small></button>`
 $('projects').innerHTML=db.p.filter(p=>p.name.toLowerCase().includes(s)).map(p=>nav(p.id,p.name,i('folder',p.color))).join('')+'<button onclick="edit(\'p\')">'+i('plus')+'Новый проект</button>'
 $('total').textContent=db.p.length
 $('foot').innerHTML='<button onclick="bellUI()">'+i('bell')+'Уведомления</button>'+syncButton()+'<button onclick="settings()">'+i('filter')+'Настройки и данные</button>'
 if(calendarMode)return monthView(s)
-let list=db[kind].filter(x=>s?[x.name,x.note,find('p',x.p)?.name,find('g',x.g)?.name].join(' ').toLowerCase().includes(s):fits(x,view))
+if(goalId&&g&&find('g',goalId))return goalDetail(find('g',goalId))
+goalId=0
+let list=db[kind].filter(x=>s?matchesEntry(x,kind,s):g&&project?!x.done&&belongs(x,kind,view):fits(x,view))
 if(filter==='late')list=list.filter(x=>x.date&&Date.parse(x.date+'T'+(x.time||'18:00')+':00+03:00')<=Date.now())
 if(filter==='star')list=list.filter(x=>x.star)
 if(filter==='week')list=list.filter(x=>x.date&&x.date<=day(6)&&x.date>=day())
@@ -126,12 +208,14 @@ const today=db.t.filter(x=>(!project||project.id===x.p)&&x.date===day()),n=today
 let html=`<div class="row"><button class="mobile icon" onclick="toggle()">${i('menu')}</button><h1>${s?'Поиск':project?esc(project.name):view==='all'?(g?'Все цели':'Все задачи'):names[view]}</h1>${project&&!s?'<button class="icon" title="Изменить проект" onclick="edit(\'p\','+view+')">'+i('pen')+'</button>':''}<button class="right primary" onclick="edit(kind)">${i('plus')}<span>${g?'Новая цель':'Новая задача'}</span></button></div>
 <div class="banner"><div class="date">${new Date().toLocaleDateString('ru',{weekday:'long',day:'numeric',month:'long'})}</div><b>${today.length?'Сегодня выполнено '+n+' из '+today.length:'На сегодня задач нет'}</b><div class="row percent"><progress max="100" value="${pct}"></progress>${pct}%</div></div>
 ${tabs()}`
+if(g){html=html.slice(0,html.indexOf('<div class="banner"'))+'<p class="goalHint">Цель объединяет задачи разных проектов. Отметь её достигнутой, когда получишь нужный результат.'+(project?'<button onclick="go(\'all\',\'g\')">Все цели</button>':'')+'</p>'+tabs()}
 let prev=''
 for(const x of list){
 const p=find('p',x.p),goal=find('g',x.g),steps=db.t.filter(y=>y.g===x.id),count=steps.filter(y=>y.done).length
 const group=y=>y.done?'Выполнено':!y.date?'Без срока':y.date<day()?'Просрочено':y.date===day()?'Сегодня':y.date===day(1)?'Завтра':'Позже'
 let title=group(x)
 if(prev!==title){html+='<div class="group row '+(title==='Просрочено'?'danger':'')+'">'+title+'<span class="count">'+list.filter(y=>group(y)===title).length+'</span></div>';prev=title}
+if(g){html+=goalCard(x);continue}
 html+=`<div class="row task ${x.done?'done':''}"><button class="check" title="${x.done?'Вернуть в работу':'Завершить'}" onclick="flip(${x.id},'done')">${x.done?i('check'):''}</button><button class="name" onclick="edit(kind,${x.id})">${x.remind?'<span class="bellMark" title="Напоминание">'+i('bell')+'</span>':''}${esc(x.name)}${g?'<span class="meta">'+(steps.length?'<progress max="'+steps.length+'" value="'+count+'"></progress>'+count+' из '+steps.length:'Добавить задачи')+'</span>':goal?'<span class="meta">'+i('target')+esc(goal.name)+'</span>':''}</button><button class="badge" style="color:${p.color};background:${p.color}15" onclick="go(${p.id},kind)">${esc(p.name)}</button><span class="deadline ${title==='Просрочено'?'danger':''}">${x.date?i('cal')+(['Сегодня','Завтра'].includes(title)?title:new Date(x.date+'T12:00').toLocaleDateString('ru',{day:'numeric',month:'short'})):'Без срока'}${x.date&&x.time?' '+esc(x.time):''}</span><button title="Важное" class="star ${x.star?'gold':''}" onclick="flip(${x.id},'star')">${i('star')}</button></div>`
 }
 $('app').innerHTML=html+(list.length?'':'<div class="empty">'+(s?'Ничего не найдено':filter?'Нет записей по фильтру':'Здесь пока пусто')+'</div>')+`<button class="muted" style="margin-top:12px" onclick="edit(kind)">${i('plus')}Добавить ${unit}</button>`+(db.t.concat(db.g).some(x=>x.demo)?'<button class="muted" onclick="clearDemo()">Убрать примеры</button>':'')
@@ -140,21 +224,20 @@ function save(){persist();if(currentToken()){say(needsChoice?'Нужен выб�
 function flip(id,key){let x=find(kind,id);x[key]=!x[key];save()}
 function box(title,html){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button class="icon right" onclick="modal.close()">'+i('close')+'</button></div>'+html;if(!modal.open)modal.showModal()}
 function options(list,id){return list.map(x=>'<option value="'+x.id+'" '+(id===x.id?'selected':'')+'>'+esc(x.name)+'</option>').join('')}
-function edit(k,id=0,link=0){
-const p=k==='p',t=k==='t',goal=find('g',link)
-if(!p&&!db.p.length)return edit('p')
-const x=find(k,id)||{name:'',p:goal?.p||find('p',view)?.id||db.p[0]?.id,date:calendarMode?selectedDate:day(),g:link,star:view==='star',color:colors[db.p.length%colors.length]}
-const steps=db.t.filter(y=>y.g===id)
-box((id?'Изменить ':p?'Новый ':'Новая ')+(p?'проект':t?id?'задачу':'задача':'цель'),`<form id="form"><label>Название<input autofocus required name="title" maxlength="180" value="${esc(x.name)}"></label>${p?'<label>Цвет проекта<input type="color" name="color" style="height:48px" value="'+x.color+'"></label>':`<label>Проект<select name="p" id="pick">${options(db.p,x.p)}</select></label>${t?'<label>Цель<select name="g" id="goals"></select></label>':''}<div class="row duedate"><label>Срок<input type="date" name="date" value="${esc(x.date)}"></label><label>Время (МСК)<input type="time" name="time" value="${esc(x.time||'18:00')}"></label></div><div class="alarm"><label><input type="checkbox" name="alerts" ${x.alerts!==false?'checked':''}> ${t?'За сутки и за час до срока':'За 3 дня до срока'}</label><label>Напомнить дополнительно (МСК)<input type="datetime-local" name="remind" value="${esc(x.remind)}"></label>${bellLoad().enabled?'':'<small>Для push открой «Уведомления» после сохранения.</small>'}</div><label>Заметки<textarea name="note" rows="2">${esc(x.note)}</textarea></label><label><input type="checkbox" name="star" ${x.star?'checked':''}> Важное</label>`}${k==='g'&&id?'<div>Задачи цели</div>'+steps.map(y=>'<button type="button" style="display:block;text-align:left" onclick="edit(\'t\','+y.id+')">'+(y.done?'✓ ':'○ ')+esc(y.name)+'</button>').join('')+'<button type="button" onclick="edit(\'t\',0,'+id+')">＋ Добавить задачу</button>':''}<div class="row" style="margin-top:20px">${id?'<button type="button" class="danger" id="del">Удалить</button>':''}<button class="primary right">Сохранить</button></div></form>`)
+function edit(k,id=0,link=0,projectId=0){
+const p=k==='p',t=k==='t'
+if(t&&!db.p.length)return edit('p')
+const x=find(k,id)||{name:'',p:projectId||find('p',view)?.id||db.p[0]?.id,date:calendarMode?selectedDate:t?day():'',g:link,star:view==='star',color:colors[db.p.length%colors.length]}
+box((id?'Изменить ':p?'Новый ':'Новая ')+(p?'проект':t?id?'задачу':'задача':'цель'),`<form id="form"><label>Название<input autofocus required name="title" maxlength="180" value="${esc(x.name)}"></label>${p?'<label>Цвет проекта<input type="color" name="color" style="height:48px" value="'+x.color+'"></label>':`${t?`<label>Проект<select name="p" id="pick">${options(db.p,x.p)}</select></label><label>Цель<select name="g" id="goals"></select></label>`:`<label>Как пойму, что цель достигнута?<textarea name="result" rows="3" placeholder="Например, получаю 10 заявок в месяц из органического поиска">${esc(x.result)}</textarea></label><p class="goalHint">После сохранения можно добавить задачи из разных проектов. Срок необязателен.</p>`} <div class="row duedate"><label>Срок<input type="date" name="date" value="${esc(x.date)}"></label><label>Время (МСК)<input type="time" name="time" value="${esc(x.time||'18:00')}"></label></div><div class="alarm"><label><input type="checkbox" name="alerts" ${x.alerts!==false?'checked':''}> ${t?'За сутки и за час до срока':'За 3 дня до срока'}</label><label>Напомнить дополнительно (МСК)<input type="datetime-local" name="remind" value="${esc(x.remind)}"></label>${bellLoad().enabled?'':'<small>Для push открой «Уведомления» после сохранения.</small>'}</div><label>Заметки<textarea name="note" rows="2">${esc(x.note)}</textarea></label><label><input type="checkbox" name="star" ${x.star?'checked':''}> Важное</label>`}<div class="row" style="margin-top:20px">${id?'<button type="button" class="danger" id="del">Удалить</button>':''}<button class="primary right">Сохранить</button></div></form>`)
 if(t){
-const fill=()=>$('goals').innerHTML='<option value="0">Без цели</option>'+options(db.g.filter(y=>y.p===+$('pick').value&&(!y.done||y.id===x.g)),x.g)
+const fill=()=>$('goals').innerHTML='<option value="0">Без цели</option>'+options(db.g.filter(y=>!y.done||y.id===x.g),x.g)
 $('pick').onchange=fill;fill()}
 if(id)$('del').onclick=()=>{
-if(p&&db.t.concat(db.g).some(y=>y.p===id))return alert('Сначала перенесите или удалите задачи и цели этого проекта.')
+if(p&&db.t.some(y=>y.p===id))return alert('Сначала перенесите или удалите задачи этого проекта.')
 if(!confirm('Удалить «'+x.name+'»?'+(k==='g'?' Задачи останутся в проекте.':'')))return
 db[k]=db[k].filter(y=>y.id!==id)
-if(k==='g')steps.forEach(y=>y.g=0)
-if(p)view='all'
+if(k==='g')linked(id).forEach(y=>y.g=0)
+if(p){view='all';db.g.forEach(g=>{if(g.p===id)delete g.p})}
 save()}
 $('form').onsubmit=e=>{
 e.preventDefault()
@@ -162,11 +245,17 @@ const f=Object.fromEntries(new FormData(e.target)),name=f.title.trim()
 if(!name)return alert('Введите название')
 if(p&&db.p.some(y=>y.id!==id&&y.name.toLowerCase()===name.toLowerCase()))return alert('Такой проект уже есть')
 if(!p&&f.date&&!/^\d{4}-\d\d-\d\d$/.test(f.date))return alert('Проверь год')
+if(t&&(+f.g&&!find('g',f.g)||!find('p',f.p)))return alert('Проект или цель изменились на другом устройстве. Открой форму заново.')
 if(!id){x.id=Date.now()*1000+Math.floor(Math.random()*1000);db[k].push(x)}
 Object.assign(x,{name,demo:false},p?{color:f.color}:{p:+f.p,date:f.date,time:f.date?(f.time||'18:00'):'',alerts:!!f.alerts,remind:f.remind||'',note:f.note,star:!!f.star,g:+f.g||0})
-if(k==='g'&&id)steps.forEach(y=>y.p=x.p)
-if(calendarMode&&!p){if(x.date)selectedDate=x.date;if(view!=='all')view=x.p;calType='both';if(x.done)calDone=true;q.value=''}
-else if(!id){q.value='';filter='';if(p){view=x.id;kind='t'}else{kind=k;if(!fits(x,view))view=x.p}}
+if(k==='g'){
+ delete x.p;delete x.g;x.result=(f.result||'').trim()
+ if(!calendarMode&&!id){kind='g';view='all';goalId=x.id;q.value='';filter=''}
+ if(calendarMode&&view!=='all'&&!belongs(x,'g',view))view='all'
+}
+if(t&&x.g&&find('g',x.g)){const g=find('g',x.g);g.demo=false;delete g.p}
+if(calendarMode&&!p){if(x.date)selectedDate=x.date;if(t&&view!=='all')view=x.p;calType='both';if(x.done)calDone=true;q.value=''}
+else if(!id&&k!=='g'&&(!goalId||p)){q.value='';filter='';if(p){goalId=0;view=x.id;kind='t'}else{kind=k;if(!fits(x,view))view=x.p}}
 save()}
 }
 function filters(){box('Фильтр','<div class="settings">'+Object.entries({'':'Все сроки и приоритеты',week:'Ближайшие 7 дней',late:'Срок истёк',star:'Только важные',none:'Без срока'}).map(([v,label])=>`<button onclick="filter='${v}';modal.close();render()">${v===filter?'✓ ':''}${label}</button>`).join('')+'</div>')}
@@ -176,11 +265,10 @@ db.t.forEach(x=>{if(!find('g',x.g))x.g=0});save()}
 function settings(){box('Настройки и данные','<p class="muted">Для переноса и резервного копирования скачай файл. Ключ GitHub в него не входит.</p><div class="settings"><button onclick="bellUI()">Уведомления</button><button onclick="cloudBox()">Синхронизация с GitHub</button><button onclick="backup()">Скачать копию</button><button onclick="document.getElementById(\'file\').click()">Загрузить копию</button>'+(db.t.concat(db.g).some(x=>x.demo)?'<button onclick="clearDemo()">Убрать примеры задач и целей</button>':'')+'</div>')}
 function backup(old=false){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([old?localStorage.getItem(safetyKey):JSON.stringify(db)],{type:'application/json'}));a.download='temp-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('file').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text())
-for(const k of ['p','t','g'])if(!Array.isArray(data[k])||new Set(data[k].map(x=>x.id)).size!==data[k].length||data[k].some(x=>!Number.isSafeInteger(x.id)||x.id<=0||typeof x.name!=='string'||(k==='p'?!/^#[a-f0-9]{6}$/i.test(x.color):!data.p.some(p=>p.id===x.p)||typeof x.date!=='string'||x.date&&!/^\d{4}-\d\d-\d\d$/.test(x.date))))throw Error()
 if(!validCloud(data))throw Error();if(confirm(currentToken()?'Заменить данные записями из файла и синхронизировать с другими устройствами?':'Заменить все текущие данные записями из файла?')){db=data;go('all');save()}
 }catch{alert('Не удалось прочитать копию')}e.target.value=''}
 $('searchBox').insertAdjacentHTML('afterbegin',i('search'))
-q.oninput=()=>{filter='';render()}
+q.oninput=()=>{goalId=0;filter='';render()}
 q.onkeydown=e=>{if(e.key==='Enter')document.body.classList.remove('open')}
 document.onkeydown=e=>{if(e.key==='/'&&!modal.open&&document.activeElement!==q){e.preventDefault();if(innerWidth<=850)document.body.classList.add('open');q.focus()}}
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){db=JSON.parse(e.newValue);render()}})
@@ -225,7 +313,7 @@ for(const x of v[k]){
 if(k!=='p'&&((x.time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(x.time))||(x.remind&&!/^\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d$/.test(x.remind))))return false
 if(!Number.isSafeInteger(x.id)||x.id<=0||typeof x.name!=='string')return false
 if(k==='p'){if(typeof x.color!=='string'||!/^#[a-f0-9]{6}$/i.test(x.color))return false}
-else if(!v.p.some(p=>p.id===x.p)||typeof x.date!=='string'||x.date&&!/^\d{4}-\d\d-\d\d$/.test(x.date)||k==='t'&&x.g&&!v.g.some(g=>g.id===x.g&&g.p===x.p))return false
+else if(k==='t'&&!v.p.some(p=>p.id===x.p)||typeof x.date!=='string'||x.date&&!/^\d{4}-\d\d-\d\d$/.test(x.date)||k==='t'&&x.g&&!v.g.some(g=>g.id===x.g))return false
 }}
 return true}
 function mergeData(base,local,remote){
@@ -509,7 +597,7 @@ async function openReminder(target){
  if(target==='late'){go('all');filter='late';render();return}
  if(target==='all')return go('all')
  const [k,id]=target.split('-');go('all',k)
- if(find(k,id))edit(k,+id);else alert('Запись удалена или ещё не синхронизирована.')
+ if(find(k,id)){if(k==='g')openGoal(+id);else edit(k,+id)}else alert('Запись удалена или ещё не синхронизирована.')
 }
 if('serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>bellStatus('Не удалось запустить службу push. Перезагрузи страницу.'))
