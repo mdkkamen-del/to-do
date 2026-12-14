@@ -4,6 +4,23 @@
 @media(max-width:1050px){.banner{background-size:65% 100%}.banner progress{max-width:190px}.task{gap:8px}.deadline{margin:0}aside{width:230px}main{margin-left:230px;padding:28px}}
 @media(max-width:850px){aside{display:none;width:270px}.open aside,.open #shade{display:flex}#shade{position:fixed;inset:0;z-index:1}main{margin:0;padding:20px}.mobile{display:flex}.logo button{margin-left:auto;width:auto}}
 @media(max-width:620px){main{padding:18px 15px}h1{font-size:23px}.primary{padding:10px}.banner{padding:17px;height:125px;background-size:70% 77%;margin:18px 0 10px}.banner b{font-size:17px}.banner progress{width:33%}.tabs{gap:15px}.task{display:grid;grid-template-columns:22px auto 1fr 30px;gap:5px 10px}.name{grid-column:2/4}.badge{grid-column:2;max-width:36vw;font-size:12px}.deadline{grid-column:3;font-size:12px;width:auto}.star{grid-column:4;grid-row:1}.hide{display:none}.tab{font-size:15px}.group{margin-top:20px}.filter{font-size:13px}}
+
+.monthbar,.agendaHead,.legend{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.monthbar{margin:20px 0 12px}.monthbar strong{font-size:21px}.monthbar strong:first-letter,.agendaHead b:first-letter{text-transform:uppercase}
+.monthbar button,.agendaHead button,.legend button{border:1px solid var(--l);padding:7px 10px}
+.monthbar button.step{font:22px/20px Arial;width:34px}
+.legend{margin-bottom:15px}.legend button{font-size:14px;gap:5px;border-color:transparent;color:#5b6074}.legend button.on{background:#efecff;color:#5840c8}.legend label{margin:0 0 0 auto;color:#56586c;cursor:pointer}.legend input{accent-color:var(--v);vertical-align:middle}
+.monthGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--l);border:1px solid var(--l);border-radius:14px;overflow:hidden}
+.weekday{background:#f7f8fc;color:#626579;font-size:13px;text-align:center;font-weight:600;padding:9px 0}
+.mday{min-height:98px;background:white;padding:4px;position:relative;cursor:pointer}
+.mday.weekend{background:#fbfaff}.mday.out{background:#f7f8fc;color:#9192a4}.mday:hover{background:#f5f3ff}.mday.selected{box-shadow:inset 0 0 0 2px var(--v);background:#f6f4ff;border-radius:7px}
+.mday .num{padding:0;width:27px;height:27px;border-radius:50%;font-weight:600}.mday .now{background:var(--v);color:white}
+.event{display:flex;justify-content:start;gap:4px;width:100%;margin-top:3px;padding:3px 5px;font-size:13px;line-height:17px;color:#27293d;border-radius:5px;background:var(--tone);border-left:3px solid var(--project)}
+.event:hover{box-shadow:inset 0 0 0 1px var(--project)}.event span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.event svg,.legend svg{width:15px;height:15px}
+.event.finished{opacity:.65;text-decoration:line-through}.more{padding:1px 5px;color:var(--v);font-size:13px}.dayDots{display:none}.agendaHead{margin:22px 0 8px}.agendaHead b{font-size:18px;margin-right:auto}.agendaHead button{color:var(--v)}
+.agendaLine{border-top:1px solid var(--l);padding:9px 3px}.agendaLine .meta{flex-wrap:wrap}.agendaLine .name{white-space:normal}
+.calTitle{margin-bottom:14px}.calTitle h1{flex:1}.calTitle select{border:1px solid var(--l);min-width:0;max-width:50%;padding:9px 12px;font-size:14px}
+@media(max-width:700px){.tabs.row{gap:12px}.tabs .tab{font-size:14px;gap:4px}.tabs .tab svg{display:none}.tabs .filter{padding:7px;font-size:0;gap:0}.tabs .filter svg{width:17px}.calTitle select{max-width:46%;padding-left:7px}.monthbar{gap:5px}.monthbar strong{font-size:17px}.monthbar button{font-size:13px;padding:6px}.mday{min-height:54px;padding:3px 1px;text-align:center}.mday .event,.mday .more{display:none}.dayDots{display:flex;gap:3px;align-items:center;justify-content:center;margin-top:4px;font-size:11px}.dayDots em{height:7px;width:7px;background:var(--project);border-radius:50%}.dayDots em.goal{border-radius:1px;transform:rotate(45deg)}.dayDots em.finished{opacity:.35}.legend{gap:3px}.legend button{padding:6px}.legend label{font-size:13px}.agendaHead b{width:100%}.agendaHead{margin-top:14px}.agendaHead button{padding:6px}.calTitle{gap:4px}.calTitle h1{font-size:21px}}
 </style>
 <div id="shade" onclick="toggle()"></div><aside><div class="logo"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#694be7"/><path d="M8 18l7 7L28 11" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M8 10l5 5 5-5" stroke="#c4baff" stroke-width="3" fill="none"/></svg>Темп<button class="mobile" onclick="toggle()">×</button></div><div class="search" id="searchBox"><input type="search" id="q" placeholder="Поиск" aria-label="Поиск по всем проектам"><span>/</span></div><nav id="nav"></nav><div class="section row">ПРОЕКТЫ <span id="total"></span><button class="right" onclick="edit('p')" title="Новый проект">＋</button></div><div id="projects"></div><footer id="foot"></footer></aside>
 <main><article id="app"></article></main><dialog id="modal"></dialog><div id="notice" hidden></div><input type="file" id="file" hidden accept=".json"><script>const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),modal=$('modal'),q=$('q')
@@ -20,7 +37,67 @@ const key='temp-todo-v1',find=(k,id)=>db[k].find(x=>x.id===+id),names={all:'Вс
 function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch{alert('Хранилище недоступно. Скачайте копию в настройках.')}}
 try{if(localStorage.getItem(key))db=JSON.parse(localStorage.getItem(key));else persist()}catch{alert('Не удалось прочитать сохранённые данные')}
 function toggle(){document.body.classList.toggle('open')}
-function go(v,k='t'){view=v;kind=k;filter='';q.value='';document.body.classList.remove('open');render();scrollTo(0,0)}
+let calendarMode=false,selectedDate=day(),calType='both',calDone=true
+function setPanel(k){
+calendarMode=k==='c';filter=''
+if(calendarMode){if(!find('p',view))view='all'}
+else kind=k
+render()
+}
+function tabs(){
+return `<div class="tabs row">${[['t','all','Задачи'],['g','target','Цели'],['c','cal','Календарь']].map(([k,icon,name])=>`<button class="tab ${(calendarMode?'c':kind)===k?'on':''}" onclick="setPanel('${k}')">${i(icon)}${name}</button>`).join('')}${calendarMode?'':`<button class="right filter" aria-label="Фильтр" onclick="filters()">${i('filter')}${filter?'Фильтр •':'Фильтр'}</button>`}</div>`
+}
+function dateAt(d){return new Date(d+'T12:00:00')}
+function stamp(d){return [String(d.getFullYear()).padStart(4,'0'),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function changeMonth(n){
+let d=dateAt(selectedDate),num=d.getDate()
+d.setDate(1);d.setMonth(d.getMonth()+n)
+if(d.getFullYear()<1||d.getFullYear()>9999)return
+let end=new Date(d);end.setMonth(end.getMonth()+1,0)
+d.setDate(Math.min(num,end.getDate()));pickDate(stamp(d))
+}
+function pickDate(s,scroll=false){
+selectedDate=s;render()
+if(scroll)document.querySelector('.agendaHead')?.scrollIntoView({block:'nearest'})
+}
+function checkEntry(k,id){let item=find(k,id);if(item){item.done=!item.done;save()}}
+function collectDates(s){
+let result=new Map()
+for(const k of ['g','t']){
+if(calType!=='both'&&calType!==k)continue
+for(const x of db[k]){
+if(!x.date||(!calDone&&x.done)||view!=='all'&&x.p!==view)continue
+let p=find('p',x.p)
+if(!p||s&&![x.name,x.note,p.name,find('g',x.g)?.name].join(' ').toLowerCase().includes(s))continue
+if(!result.has(x.date))result.set(x.date,[])
+result.get(x.date).push({k,x,p})
+}}
+for(let list of result.values())list.sort((a,b)=>Number(!!a.x.done)-Number(!!b.x.done)||Number(!!b.x.star)-Number(!!a.x.star))
+return result
+}
+function monthView(s){
+const when=dateAt(selectedDate),today=day(),dates=collectDates(s),list=dates.get(selectedDate)||[]
+let start=new Date(when);start.setDate(1)
+let offset=(start.getDay()+6)%7,end=new Date(start);end.setMonth(end.getMonth()+1,0)
+const days=Math.ceil((end.getDate()+offset)/7)*7
+start.setDate(1-offset)
+let cells=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(w=>'<div class="weekday">'+w+'</div>').join('')
+for(let j=0;j<days;j++,start.setDate(start.getDate()+1)){
+let d=stamp(start),items=dates.get(d)||[],label=start.toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'})
+cells+=`<div class="mday ${j%7>=5?'weekend':''} ${start.getMonth()!==when.getMonth()?'out':''} ${d===selectedDate?'selected':''}" onclick="pickDate('${d}')">
+<button class="num ${d===today?'now':''}" aria-label="${label}, записей ${items.length}" aria-pressed="${d===selectedDate}">${start.getDate()}</button>
+${items.slice(0,2).map(({k,x,p})=>`<button class="event ${x.done?'finished':''}" style="--project:${p.color};--tone:${p.color}17" title="${k==='g'?'Цель':'Задача'} · ${esc(p.name)} · ${esc(x.name)}" onclick="event.stopPropagation();selectedDate='${d}';render();edit('${k}',${x.id})">${i(x.done?'check':k==='g'?'target':'all',p.color)}<span>${esc(x.name)}</span></button>`).join('')}
+${items.length>2?`<button class="more" onclick="event.stopPropagation();pickDate('${d}',true)">Ещё ${items.length-2}</button>`:''}
+<div class="dayDots">${items.slice(0,3).map(({x,k,p})=>`<em class="${k==='g'?'goal':''} ${x.done?'finished':''}" style="--project:${p.color}"></em>`).join('')}${items.length>3?'+'+(items.length-3):''}</div></div>`
+}
+$('app').innerHTML=`<div class="row calTitle"><button class="mobile icon" onclick="toggle()">${i('menu')}</button><h1>Календарь</h1><select aria-label="Проект календаря" onchange="go(+this.value||'all')"><option value="0">Все проекты</option>${options(db.p,view)}</select></div>${tabs()}
+<div class="monthbar"><strong>${when.toLocaleDateString('ru',{month:'long',year:'numeric'}).replace(/ г\.$/,'')}</strong><button class="step right" aria-label="Предыдущий месяц" onclick="changeMonth(-1)">‹</button><button onclick="pickDate(day())">Сегодня</button><button class="step" aria-label="Следующий месяц" onclick="changeMonth(1)">›</button></div>
+<div class="legend">${[['both','Все'],['t','Задачи'],['g','Цели']].map(([k,title])=>`<button class="${calType===k?'on':''}" onclick="calType='${k}';render()">${k==='both'?'':i(k==='g'?'target':'all')}${title}</button>`).join('')}<label><input type="checkbox" ${calDone?'checked':''} onchange="calDone=this.checked;render()">Выполненные</label></div>
+<div class="monthGrid">${cells}</div>
+<div class="agendaHead"><b>${when.toLocaleDateString('ru',{weekday:'long',day:'numeric',month:'long'})} <span class="count">${list.length}</span></b><button onclick="edit('t')">${i('plus')}Задача</button><button onclick="edit('g')">${i('plus')}Цель</button></div>
+${list.map(({k,x,p})=>`<div class="row agendaLine ${x.done?'done':''}"><button class="check" title="${x.done?'Вернуть в работу':'Завершить'}" onclick="checkEntry('${k}',${x.id})">${x.done?i('check'):''}</button><button class="name" onclick="edit('${k}',${x.id})">${esc(x.name)}<span class="meta">${i(k==='g'?'target':'all',p.color)} ${k==='g'?'Цель':'Задача'} · ${esc(p.name)}${!x.done&&x.date<today?' · Просрочено':''}</span></button></div>`).join('')||'<p class="muted">На этот день нет записей по выбранным условиям.</p>'}`
+}
+function go(v,k='t'){if(!['all'].includes(v)&&typeof v!=='number')calendarMode=false;view=v;kind=k;filter='';q.value='';document.body.classList.remove('open');render();scrollTo(0,0)}
 function fits(x,v){return v==='done'?x.done:!x.done&&(v==='all'||v==='cal'&&x.date===day()||v==='star'&&x.star||v===x.p)}
 function render(){
 const project=find('p',view),s=q.value.trim().toLowerCase(),g=kind==='g',unit=g?'цель':'задачу'
@@ -29,6 +106,7 @@ $('nav').innerHTML=Object.keys(names).map(v=>nav(v,names[v],i(v))).join('')
 $('projects').innerHTML=db.p.filter(p=>p.name.toLowerCase().includes(s)).map(p=>nav(p.id,p.name,i('folder',p.color))).join('')+'<button onclick="edit(\'p\')">'+i('plus')+'Новый проект</button>'
 $('total').textContent=db.p.length
 $('foot').innerHTML=syncButton()+'<button onclick="settings()">'+i('filter')+'Настройки и данные</button>'
+if(calendarMode)return monthView(s)
 let list=db[kind].filter(x=>s?[x.name,x.note,find('p',x.p)?.name,find('g',x.g)?.name].join(' ').toLowerCase().includes(s):fits(x,view))
 if(filter==='star')list=list.filter(x=>x.star)
 if(filter==='week')list=list.filter(x=>x.date&&x.date<=day(6)&&x.date>=day())
@@ -37,7 +115,7 @@ list.sort((a,b)=>(a.date||'z').localeCompare(b.date||'z'))
 const today=db.t.filter(x=>(!project||project.id===x.p)&&x.date===day()),n=today.filter(x=>x.done).length,pct=Math.round(100*n/(today.length||1))
 let html=`<div class="row"><button class="mobile icon" onclick="toggle()">${i('menu')}</button><h1>${s?'Поиск':project?esc(project.name):view==='all'?(g?'Все цели':'Все задачи'):names[view]}</h1>${project&&!s?'<button class="icon" title="Изменить проект" onclick="edit(\'p\','+view+')">'+i('pen')+'</button>':''}<button class="right primary" onclick="edit(kind)">${i('plus')}<span>${g?'Новая цель':'Новая задача'}</span></button></div>
 <div class="banner"><div class="date">${new Date().toLocaleDateString('ru',{weekday:'long',day:'numeric',month:'long'})}</div><b>${today.length?'Сегодня выполнено '+n+' из '+today.length:'На сегодня задач нет'}</b><div class="row percent"><progress max="100" value="${pct}"></progress>${pct}%</div></div>
-<div class="tabs row"><button class="tab ${g?'':'on'}" onclick="kind='t';render()">${i('all')}Задачи</button><button class="tab ${g?'on':''}" onclick="kind='g';render()">${i('target')}Цели</button><button class="right filter" onclick="filters()">${i('filter')}${filter?'Фильтр •':'Фильтр'}</button></div>`
+${tabs()}`
 let prev=''
 for(const x of list){
 const p=find('p',x.p),goal=find('g',x.g),steps=db.t.filter(y=>y.g===x.id),count=steps.filter(y=>y.done).length
@@ -55,7 +133,7 @@ function options(list,id){return list.map(x=>'<option value="'+x.id+'" '+(id===x
 function edit(k,id=0,link=0){
 const p=k==='p',t=k==='t',goal=find('g',link)
 if(!p&&!db.p.length)return edit('p')
-const x=find(k,id)||{name:'',p:goal?.p||find('p',view)?.id||db.p[0]?.id,date:day(),g:link,star:view==='star',color:colors[db.p.length%colors.length]}
+const x=find(k,id)||{name:'',p:goal?.p||find('p',view)?.id||db.p[0]?.id,date:calendarMode?selectedDate:day(),g:link,star:view==='star',color:colors[db.p.length%colors.length]}
 const steps=db.t.filter(y=>y.g===id)
 box((id?'Изменить ':p?'Новый ':'Новая ')+(p?'проект':t?id?'задачу':'задача':'цель'),`<form id="form"><label>Название<input autofocus required name="title" maxlength="180" value="${esc(x.name)}"></label>${p?'<label>Цвет проекта<input type="color" name="color" style="height:48px" value="'+x.color+'"></label>':`<label>Проект<select name="p" id="pick">${options(db.p,x.p)}</select></label>${t?'<label>Цель<select name="g" id="goals"></select></label>':''}<label>Срок<input type="date" name="date" value="${esc(x.date)}"></label><label>Заметки<textarea name="note" rows="2">${esc(x.note)}</textarea></label><label><input type="checkbox" name="star" ${x.star?'checked':''}> Важное</label>`}${k==='g'&&id?'<div>Задачи цели</div>'+steps.map(y=>'<button type="button" style="display:block;text-align:left" onclick="edit(\'t\','+y.id+')">'+(y.done?'✓ ':'○ ')+esc(y.name)+'</button>').join('')+'<button type="button" onclick="edit(\'t\',0,'+id+')">＋ Добавить задачу</button>':''}<div class="row" style="margin-top:20px">${id?'<button type="button" class="danger" id="del">Удалить</button>':''}<button class="primary right">Сохранить</button></div></form>`)
 if(t){
@@ -73,10 +151,12 @@ e.preventDefault()
 const f=Object.fromEntries(new FormData(e.target)),name=f.title.trim()
 if(!name)return alert('Введите название')
 if(p&&db.p.some(y=>y.id!==id&&y.name.toLowerCase()===name.toLowerCase()))return alert('Такой проект уже есть')
+if(!p&&f.date&&!/^\d{4}-\d\d-\d\d$/.test(f.date))return alert('Проверь год')
 if(!id){x.id=Date.now()*1000+Math.floor(Math.random()*1000);db[k].push(x)}
 Object.assign(x,{name,demo:false},p?{color:f.color}:{p:+f.p,date:f.date,note:f.note,star:!!f.star,g:+f.g||0})
 if(k==='g'&&id)steps.forEach(y=>y.p=x.p)
-if(!id){q.value='';filter='';if(p){view=x.id;kind='t'}else{kind=k;if(!fits(x,view))view=x.p}}
+if(calendarMode&&!p){if(x.date)selectedDate=x.date;if(view!=='all')view=x.p;calType='both';if(x.done)calDone=true;q.value=''}
+else if(!id){q.value='';filter='';if(p){view=x.id;kind='t'}else{kind=k;if(!fits(x,view))view=x.p}}
 save()}
 }
 function filters(){box('Фильтр','<div class="settings">'+Object.entries({'':'Все сроки и приоритеты',week:'Ближайшие 7 дней',star:'Только важные',none:'Без срока'}).map(([v,label])=>`<button onclick="filter='${v}';modal.close();render()">${v===filter?'✓ ':''}${label}</button>`).join('')+'</div>')}
